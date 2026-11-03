@@ -1,0 +1,13 @@
+/* Meridian-style dot and trailing ring. No images or dependencies. */
+.meridian-cursor-dot,.meridian-cursor-ring{position:fixed;left:0;top:0;pointer-events:none!important;z-index:2147483647;border-radius:50%;opacity:0;box-sizing:border-box;will-change:transform}
+.meridian-cursor-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--cursor-color,#e8562a)}
+.meridian-cursor-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--cursor-color,#e8562a);display:grid;place-items:center;transition:width .35s cubic-bezier(.19,1,.22,1),height .35s cubic-bezier(.19,1,.22,1),margin .35s cubic-bezier(.19,1,.22,1),background .3s,opacity .2s}
+.meridian-cursor-ring span{font:700 12px/1.2 sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .2s}
+.meridian-cursor-ring.is-link{width:60px;height:60px;margin:-30px 0 0 -30px;background:var(--cursor-tint,#e8562a26)}
+.meridian-cursor-ring.is-label{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--cursor-color,#e8562a)}
+.meridian-cursor-ring.is-label span{opacity:1}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html.meridian-cursor-active,html.meridian-cursor-active *{cursor:none!important}
+ html.meridian-cursor-active .meridian-cursor-dot,html.meridian-cursor-active .meridian-cursor-ring{opacity:1}
+}
+@media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){.meridian-cursor-dot,.meridian-cursor-ring{display:none!important}}

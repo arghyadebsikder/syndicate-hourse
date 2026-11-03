@@ -5,8 +5,8 @@ Serve index.html with VS Code Live Server, or upload it with the entire assets f
 Updated behavior:
 - Smooth wheel scrolling and synchronized touch momentum; native scrolling for reduced-motion preferences and older iOS.
 - Permanent hero-video tint, with the full 16:9 video above the copy on phones and tablets.
-- Startup and page transitions both last 1.6 seconds and exit to the right. Reduced-motion preferences skip the curtains.
-- The supplied neon yellow cursor appears as a small glowing arrow with a 40-degree tilt and stays above the transition curtains.
+- Startup and page transitions both last 1.12 seconds (30% shorter) and exit to the right. Page transitions fade in over 120ms, hold until 665ms, then slide out. Reduced-motion preferences skip the curtains.
+- Meridian-style coral pointer: an 8px dot and smoothly trailing 38px ring, expanding to 60px over links/buttons. Optional data-cur labels expand to 92px. Native pointers remain on form fields, touch devices, and reduced-motion settings. Reusable code is in assets/meridian-cursor.css and assets/meridian-cursor.js.
 - All tap/click sound effects and the separate neigh MP3 have been removed. The supplied hero.mp4 is the only soundtrack. Playback starts after the startup loader finishes, or as soon as the video is ready afterward. Its volume follows the visible video area; playback stops off screen, on other pages, and in background tabs.
 
 Audible autoplay is attempted after loading. If the browser blocks it, the video plays muted and the sound button enables its soundtrack. General taps, clicks, and key presses do not enable audio. The video pause button also silences its soundtrack.
