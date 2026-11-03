@@ -1,0 +1,4 @@
+Horse click sound: Neighing of a horse (sound 0460) by Joseph SARDIN / BigSoundBank.
+Source: https://bigsoundbank.com/neighing-of-a-horse-s0460.html
+License: CC0 (public domain); commercial use and redistribution permitted.
+Hero soundtrack: embedded audio from the supplied hero.mp4.
