@@ -363,7 +363,7 @@ function go(page){
 }
 addEventListener('hashchange',()=>go(location.hash.slice(1)));show(pageName(location.hash.slice(1)));
 /* Dot and trailing ring, matching the Meridian reference. */
-createMeridianCursor();
+createMeridianCursor({color:'var(--gold)',tint:'color-mix(in srgb, var(--gold) 15%, transparent)'});
 /* The hero video is the only audio source. General taps never enable sound. */
 function silence(){video.muted=true;video.volume=0}
 function updateSoundControl(){sb.setAttribute('aria-pressed',String(soundOn));sb.setAttribute('aria-label',soundOn?'Mute horse sounds':'Enable horse sounds');sb.title=soundOn?'Sound on':'Enable sound'}
