@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    
+
 <script>
   if (window.location.hostname === "portfolio.arghya.online") {
     const base = document.createElement("base");
@@ -160,7 +160,7 @@ html{scroll-behavior:auto;scroll-padding-top:90px}
 .hero p.kick{font-size:.72rem;letter-spacing:.24em;color:var(--gold2);margin:0 0 1.5rem}
 .hero .btn{animation:none}
 .scroll{left:50%;transform:translateX(-50%);color:#fff;bottom:2rem}
-.video-control{position:absolute;right:2rem;bottom:1.5rem;z-index:2;background:#07112266}
+
 header{background:linear-gradient(#050d20a6,transparent)}
 .nav{gap:1.8rem}.tools{flex-shrink:0}
 .strip .wrap{padding:0;border:0;gap:2rem}
@@ -171,7 +171,7 @@ header{background:linear-gradient(#050d20a6,transparent)}
 .panel img{display:block;width:100%;height:100%;object-fit:cover}
 .split>*{min-width:0}
 .rv{filter:none;transform:translateY(24px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
-@media(max-width:820px){.wrap{width:calc(100% - 2.5rem)}.nav{gap:.75rem}.logo{font-size:1.1rem}.logo small{font-size:.48rem}.logo .lg{height:28px}.hero h1{font-size:clamp(3rem,10vw,5rem)}.hero .wrap{padding-block:8rem 6rem}.panel{max-width:540px;margin-inline:auto}.strip .wrap{gap:1.5rem}.split{gap:3rem}.tools{gap:.35rem}.ic{width:36px;height:36px}.video-control{right:1.25rem}.menu{position:relative}header:has(nav.open) .logo{z-index:3;color:white}}
+@media(max-width:820px){.wrap{width:calc(100% - 2.5rem)}.nav{gap:.75rem}.logo{font-size:1.1rem}.logo small{font-size:.48rem}.logo .lg{height:28px}.hero h1{font-size:clamp(3rem,10vw,5rem)}.hero .wrap{padding-block:8rem 6rem}.panel{max-width:540px;margin-inline:auto}.strip .wrap{gap:1.5rem}.split{gap:3rem}.tools{gap:.35rem}.ic{width:36px;height:36px}.menu{position:relative}header:has(nav.open) .logo{z-index:3;color:white}}
 @media(max-width:380px){.nav{gap:.5rem}.logo .lg{display:none}.logo{font-size:1rem}.tools{gap:.2rem}.hero h1{font-size:2.9rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 span b{transform:none}.rv{opacity:1;transform:none}#load.done{display:none}}
 
@@ -194,7 +194,7 @@ body.menu-open{overflow:hidden}
 .hero::after{display:none}
 .hero-media::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,12,26,.78),rgba(4,12,26,.42) 52%,rgba(4,12,26,.12)),linear-gradient(0deg,rgba(4,12,26,.62),transparent 40%);pointer-events:none}
 .hero>.wrap{position:relative;z-index:1;pointer-events:none}.hero>.wrap>*{pointer-events:auto}.hero h1 span b{animation-delay:calc(var(--d)*.12s + 1s)}
-.video-control{z-index:2;min-width:44px;min-height:44px;bottom:max(1.5rem,env(safe-area-inset-bottom));right:max(2rem,env(safe-area-inset-right))}
+
 .scroll{z-index:1;pointer-events:none}
 #load,#wipe{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--navy);color:var(--gold);transition:none}
 #wipe{z-index:101;transform:translate3d(-105%,0,0);visibility:hidden}
@@ -226,7 +226,7 @@ body.menu-open{overflow:hidden}
  .hero h1{font-size:clamp(2.75rem,11.7vw,5.5rem);max-width:100%;line-height:1.02}
  .hero p.kick{font-size:.64rem;letter-spacing:.19em;margin-bottom:1rem}
  .hero p{font-size:1rem;line-height:1.75;margin-block:1.25rem 1.6rem}.hero .btn{min-height:50px}.hero .scroll{display:none}
- .video-control{right:1rem;bottom:1rem;background:#071122aa}
+
  section{padding-block:4rem}.ph{padding:8rem 0 3.5rem}.ph h1{font-size:clamp(3rem,12vw,5.5rem)}
  .split{gap:2.25rem}.panel{max-width:480px}.strip{padding-block:1.75rem}.strip .wrap{gap:1.25rem}.strip .wrap>div{padding-left:1rem}
  .steps li{grid-template-columns:2rem minmax(0,1fr);gap:.75rem}.pillars{gap:1.75rem}.horses{margin-top:2rem}
@@ -255,7 +255,7 @@ body.menu-open{overflow:hidden}
 <!-- HOME -->
 <div class="view on" id="v-home">
 <section class="hero" aria-label="Introduction">
-<div class="hero-media"><video id="hero-video" muted loop playsinline preload="auto" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video><button class="ic video-control" id="video-control" type="button" aria-label="Pause background video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>
+<div class="hero-media"><video id="hero-video" muted loop playsinline preload="auto" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video></div>
 
 <div class="wrap"><p class="kick">THOROUGHBRED RACING SYNDICATE</p>
 <h1><span><b style="--d:0">Own the</b></span><span><b style="--d:1">thrill.</b></span><span><b style="--d:2"><em>Share</em> the win.</b></span></h1>
@@ -316,11 +316,10 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const motion=matchMedia('(prefers-reduced-motion:reduce)'),mobile=matchMedia('(max-width:820px)');
 const PAGE_MS=1120,SWAP_MS=140;
-const video=$('#hero-video'),videoControl=$('#video-control'),heroMedia=$('.hero-media'),sb=$('#snd');
+const video=$('#hero-video'),heroMedia=$('.hero-media'),sb=$('#snd');
 let booting=!motion.matches,transitioning=false,cur=null,desiredPage='home',lenis=null;
 let soundOn=true;
-let pausedByUser=motion.matches,visibleRatio=0,mediaFrame=0,playPending=false,controlPlaying=null;
-const pauseIcon="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5v14M16 5v14\"/></svg>",playIcon="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m8 5 11 7-11 7V5Z\"/></svg>";
+let pausedByUser=motion.matches,visibleRatio=0,mediaFrame=0,playPending=false;
 $('#yr').textContent=new Date().getFullYear();
 /* Wheels and touch share one controller. Older iOS keeps native momentum. */
 function setupScroll(){
@@ -368,7 +367,6 @@ createMeridianCursor({color:'var(--gold)',tint:'color-mix(in srgb, var(--gold) 1
 function silence(){video.muted=true;video.volume=0}
 function updateSoundControl(){sb.setAttribute('aria-pressed',String(soundOn));sb.setAttribute('aria-label',soundOn?'Mute horse sounds':'Enable horse sounds');sb.title=soundOn?'Sound on':'Enable sound'}
 sb.onclick=()=>{soundOn=!soundOn;updateSoundControl();updateMedia()};
-function updateVideoControl(){const playing=!video.paused;if(playing===controlPlaying)return;controlPlaying=playing;videoControl.innerHTML=playing?pauseIcon:playIcon;videoControl.setAttribute('aria-label',playing?'Pause background video':'Play background video');videoControl.setAttribute('aria-pressed',String(playing))}
 function updateMedia(){
  mediaFrame=0;const rect=video.getBoundingClientRect(),visibleTop=mobile.matches?$('#hd').getBoundingClientRect().bottom:0;
  const width=Math.max(0,Math.min(rect.right,innerWidth)-Math.max(rect.left,0)),height=Math.max(0,Math.min(rect.bottom,innerHeight)-Math.max(rect.top,visibleTop));
@@ -381,13 +379,11 @@ function updateMedia(){
   video.play().catch(error=>{
    // Browsers may block audible autoplay. Only the sound button retries it.
    if(error.name==='NotAllowedError'&&soundOn&&!video.muted){soundOn=false;silence();updateSoundControl();queueMedia()}
-  }).finally(()=>{playPending=false;updateVideoControl()});
+  }).finally(()=>{playPending=false});
  }
- $('#hd').classList.toggle('s',scrollY>60);updateVideoControl();
+ $('#hd').classList.toggle('s',scrollY>60);
 }
 function queueMedia(){if(!mediaFrame)mediaFrame=requestAnimationFrame(updateMedia)}
-videoControl.onclick=()=>{pausedByUser=!pausedByUser;updateMedia()};
-video.addEventListener('play',updateVideoControl);video.addEventListener('pause',updateVideoControl);
 video.addEventListener('canplay',queueMedia);
 video.addEventListener('loadedmetadata',()=>{if(video.videoWidth&&video.videoHeight)document.documentElement.style.setProperty('--hero-aspect',`${video.videoWidth}/${video.videoHeight}`);queueMedia()});
 addEventListener('scroll',queueMedia,{passive:true});addEventListener('resize',queueMedia,{passive:true});

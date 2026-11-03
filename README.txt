@@ -9,7 +9,7 @@ Updated behavior:
 - Meridian-style gold pointer matched to the website's --gold theme color: an 8px dot and smoothly trailing 38px ring, expanding to 60px over links/buttons with a translucent gold fill. Optional data-cur labels expand to 92px. Native pointers remain on form fields, touch devices, and reduced-motion settings. Reusable code is in assets/meridian-cursor.css and assets/meridian-cursor.js.
 - All tap/click sound effects and the separate neigh MP3 have been removed. The supplied hero.mp4 is the only soundtrack. Playback starts after the startup loader finishes, or as soon as the video is ready afterward. Its volume follows the visible video area; playback stops off screen, on other pages, and in background tabs.
 
-Audible autoplay is attempted after loading. If the browser blocks it, the video plays muted and the sound button enables its soundtrack. General taps, clicks, and key presses do not enable audio. The video pause button also silences its soundtrack.
+Audible autoplay is attempted after loading. If the browser blocks it, the video plays muted and the sound button enables its soundtrack. General taps, clicks, and key presses do not enable audio.
 
 Lenis 1.3.27 is bundled inside index.html under its MIT license. Soundtrack information is in assets/audio-credits.txt.
 
