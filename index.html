@@ -179,7 +179,7 @@ header{background:linear-gradient(#050d20a6,transparent)}
 .split>*{min-width:0}
 .rv{filter:none;transform:translateY(24px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
 #cur{width:48px;height:48px;margin:0;visibility:hidden;will-change:transform}
-#cur img{width:100%;height:100%;display:block;clip-path:polygon(15% 15%,18% 13%,22% 13%,80% 35%,83% 38%,84% 42%,83% 47%,64% 51%,84% 70%,86% 76%,85% 81%,81% 86%,77% 89%,72% 88%,44% 62%,36% 81%,32% 84%,28% 83%,25% 78%,14% 22%)}
+#cur img{width:100%;height:100%;display:block;object-fit:contain}
 @media(max-width:820px){.wrap{width:calc(100% - 2.5rem)}.nav{gap:.75rem}.logo{font-size:1.1rem}.logo small{font-size:.48rem}.logo .lg{height:28px}.hero h1{font-size:clamp(3rem,10vw,5rem)}.hero .wrap{padding-block:8rem 6rem}.panel{max-width:540px;margin-inline:auto}.strip .wrap{gap:1.5rem}.split{gap:3rem}.tools{gap:.35rem}.ic{width:36px;height:36px}.video-control{right:1.25rem}.menu{position:relative}header:has(nav.open) .logo{z-index:3;color:white}}
 @media(max-width:380px){.nav{gap:.5rem}.logo .lg{display:none}.logo{font-size:1rem}.tools{gap:.2rem}.hero h1{font-size:2.9rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 span b{transform:none}.rv{opacity:1;transform:none}#load.done{display:none}}
@@ -205,9 +205,9 @@ body.menu-open{overflow:hidden}
 .hero>.wrap{position:relative;z-index:1;pointer-events:none}.hero>.wrap>*{pointer-events:auto}.hero h1 span b{animation-delay:calc(var(--d)*.12s + 1s)}
 .video-control{z-index:2;min-width:44px;min-height:44px;bottom:max(1.5rem,env(safe-area-inset-bottom));right:max(2rem,env(safe-area-inset-right))}
 .scroll{z-index:1;pointer-events:none}
-/* 40% smaller; the rotated image retains the same pointer hotspot. */
-#cur{width:28.8px;height:28.8px;z-index:2147483647;filter:drop-shadow(0 0 3px #ffc742bb) drop-shadow(0 0 7px #e8b94a66)}
-#cur img{transform:rotate(-12deg);transform-origin:15% 15%}
+/* Supplied neon cursor: a small visible arrow, rotated around its tip. */
+#cur{width:40px;height:40px;z-index:2147483647;filter:drop-shadow(0 0 2px #ffff00bb) drop-shadow(0 0 5px #ffff0066)}
+#cur img{transform:rotate(-40deg);transform-origin:25% 21%}
 @media(hover:hover) and (pointer:fine){html.hc,html.hc *{cursor:none!important}}
 #load,#wipe{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--navy);color:var(--gold);transition:none}
 #wipe{z-index:101;transform:translate3d(-105%,0,0);visibility:hidden}
@@ -259,14 +259,14 @@ body.menu-open{overflow:hidden}
 <a class="logo" href="#home" aria-label="Aurelian Racing Syndicate home"><!-- LOGO: swap the .l2 / .l2d background images in the CSS for your logo --><span class="lg l2 lgl" role="img" aria-label="Aurelian horse emblem"></span><span class="lg l2d lgd" role="img" aria-label="Aurelian horse emblem"></span><span>AURELIAN<small>RACING SYNDICATE</small></span></a>
 <nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <a class="btn" href="#contact" data-s>Enquire to Join <span>→</span></a>
-<div class="tools"><button class="ic" id="snd" type="button" aria-pressed="true" aria-label="Mute horse sounds" title="Sound on — starts after your first tap"><span class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></span><span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/></svg></span></button><button class="ic" id="thm" type="button" aria-label="Toggle light and dark mode"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button><button class="ic menu" id="mn" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><svg class="icon-menu-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-menu-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="tools"><button class="ic" id="snd" type="button" aria-pressed="true" aria-label="Mute horse sounds" title="Sound on — starts after loading"><span class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></span><span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/></svg></span></button><button class="ic" id="thm" type="button" aria-label="Toggle light and dark mode"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button><button class="ic menu" id="mn" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><svg class="icon-menu-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon-menu-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 </div></header>
 
 <main id="main" tabindex="-1">
 <!-- HOME -->
 <div class="view on" id="v-home">
 <section class="hero" aria-label="Introduction">
-<div class="hero-media"><video id="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video><button class="ic video-control" id="video-control" type="button" aria-label="Pause background video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>
+<div class="hero-media"><video id="hero-video" muted loop playsinline preload="auto" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video><button class="ic video-control" id="video-control" type="button" aria-label="Pause background video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></div>
 
 <div class="wrap"><p class="kick">THOROUGHBRED RACING SYNDICATE</p>
 <h1><span><b style="--d:0">Own the</b></span><span><b style="--d:1">thrill.</b></span><span><b style="--d:2"><em>Share</em> the win.</b></span></h1>
@@ -328,7 +328,7 @@ const motion=matchMedia('(prefers-reduced-motion:reduce)'),pointer=matchMedia('(
 const PAGE_MS=1600,SWAP_MS=650;
 const video=$('#hero-video'),videoControl=$('#video-control'),heroMedia=$('.hero-media'),sb=$('#snd');
 let booting=!motion.matches,transitioning=false,cur=null,desiredPage='home',lenis=null;
-let soundOn=true,unlocked=false,ac=null,videoGain=null,videoSource=null,neighBuffer=null,neighVoice=null,audioReady=null,lastNeigh=-Infinity;
+let soundOn=true;
 let pausedByUser=motion.matches,visibleRatio=0,mediaFrame=0,playPending=false,controlPlaying=null;
 const pauseIcon="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5v14M16 5v14\"/></svg>",playIcon="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m8 5 11 7-11 7V5Z\"/></svg>";
 $('#yr').textContent=new Date().getFullYear();
@@ -378,52 +378,38 @@ function hideCursor(){document.documentElement.classList.remove('hc');document.b
 function moveCursor(e){
  if(e.pointerType==='touch'||!pointer.matches||motion.matches){hideCursor();return}
  if(!cursorImage.complete||!cursorImage.naturalWidth)return;
- cursor.style.transform=`translate3d(${e.clientX-4.32}px,${e.clientY-4.32}px,0)`;cursor.style.visibility='visible';document.documentElement.classList.add('hc');document.body.classList.add('hc');
+ cursor.style.transform=`translate3d(${e.clientX-10}px,${e.clientY-8.4}px,0)`;cursor.style.visibility='visible';document.documentElement.classList.add('hc');document.body.classList.add('hc');
 }
 addEventListener('pointermove',moveCursor,{passive:true,capture:true});addEventListener('pointerover',moveCursor,{passive:true,capture:true});
 document.documentElement.addEventListener('pointerleave',hideCursor);addEventListener('blur',hideCursor);cursorImage.addEventListener('error',hideCursor);pointer.addEventListener('change',hideCursor);
-/* hero.mp4 supplies the only continuous soundtrack; clicks use a recorded neigh. */
-const sampleBytes=fetch('assets/horse-neigh.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
-function silence(){if(videoGain&&ac){videoGain.gain.cancelScheduledValues(ac.currentTime);videoGain.gain.setValueAtTime(0,ac.currentTime)}}
-function initAudio(){
- unlocked=true;
- if(!ac){const AudioContext=window.AudioContext||window.webkitAudioContext;if(AudioContext){try{ac=new AudioContext();videoGain=ac.createGain();videoGain.gain.value=0;videoSource=ac.createMediaElementSource(video);videoSource.connect(videoGain).connect(ac.destination);audioReady=sampleBytes.then(bytes=>bytes?ac.decodeAudioData(bytes):null).then(buffer=>{neighBuffer=buffer}).catch(()=>{})}catch{videoGain=null}}}
- if(ac&&ac.state==='suspended')ac.resume().then(queueMedia).catch(()=>{});
- video.volume=1;video.muted=!soundOn;
- // Safari requires this play call to happen inside a user gesture.
- if(soundOn&&!pausedByUser&&cur==='home'&&visibleRatio>0&&!document.hidden)video.play().catch(()=>{});
- sb.title=soundOn?'Sound on':'Sound off';queueMedia();
-}
-function unlockAudio(e){if(e.type==='keydown'&&(e.repeat||e.metaKey||e.ctrlKey||e.altKey))return;if(e.target instanceof Element&&e.target.closest('#snd'))return;if(soundOn)initAudio()}
-['pointerdown','touchend','keydown'].forEach(type=>addEventListener(type,unlockAudio,{passive:true}));
-async function playNeigh(){
- if(!soundOn||document.hidden)return;if(!unlocked)initAudio();const now=performance.now();if(now-lastNeigh<160)return;lastNeigh=now;
- if(audioReady)await audioReady;if(!soundOn||!ac||ac.state!=='running'||!neighBuffer)return;
- const time=ac.currentTime;
- if(neighVoice){neighVoice.gain.gain.cancelScheduledValues(time);neighVoice.gain.gain.setTargetAtTime(0,time,.02);try{neighVoice.source.stop(time+.08)}catch{}}
- const source=ac.createBufferSource(),gain=ac.createGain();source.buffer=neighBuffer;const duration=neighBuffer.duration;
- gain.gain.setValueAtTime(0,time);gain.gain.linearRampToValueAtTime(.28,time+.025);gain.gain.setValueAtTime(.28,time+Math.max(.03,duration-.12));gain.gain.linearRampToValueAtTime(0,time+duration);
- source.connect(gain).connect(ac.destination);source.start();source.onended=()=>{source.disconnect();gain.disconnect();if(neighVoice?.source===source)neighVoice=null};neighVoice={source,gain};
-}
-document.addEventListener('click',e=>{if(e.target instanceof Element&&e.target.closest('a,button')&&!e.target.closest('#snd'))playNeigh()});
-sb.onclick=()=>{soundOn=!soundOn;sb.setAttribute('aria-pressed',String(soundOn));sb.setAttribute('aria-label',soundOn?'Mute horse sounds':'Enable horse sounds');sb.title=soundOn?'Sound on':'Sound off';if(soundOn)initAudio();else{silence();video.muted=true;if(neighVoice){try{neighVoice.source.stop()}catch{}}}queueMedia()};
+/* The hero video is the only audio source. General taps never enable sound. */
+function silence(){video.muted=true;video.volume=0}
+function updateSoundControl(){sb.setAttribute('aria-pressed',String(soundOn));sb.setAttribute('aria-label',soundOn?'Mute horse sounds':'Enable horse sounds');sb.title=soundOn?'Sound on':'Enable sound'}
+sb.onclick=()=>{soundOn=!soundOn;updateSoundControl();updateMedia()};
 function updateVideoControl(){const playing=!video.paused;if(playing===controlPlaying)return;controlPlaying=playing;videoControl.innerHTML=playing?pauseIcon:playIcon;videoControl.setAttribute('aria-label',playing?'Pause background video':'Play background video');videoControl.setAttribute('aria-pressed',String(playing))}
 function updateMedia(){
  mediaFrame=0;const rect=video.getBoundingClientRect(),visibleTop=mobile.matches?$('#hd').getBoundingClientRect().bottom:0;
  const width=Math.max(0,Math.min(rect.right,innerWidth)-Math.max(rect.left,0)),height=Math.max(0,Math.min(rect.bottom,innerHeight)-Math.max(rect.top,visibleTop));
  visibleRatio=cur==='home'&&rect.width&&rect.height?Math.min(1,(width*height)/(rect.width*rect.height)):0;
- const active=visibleRatio>0&&!document.hidden&&cur==='home'&&!pausedByUser;
- const volume=active&&!booting&&!transitioning&&soundOn&&unlocked?visibleRatio*.85:0;
- if(videoGain&&ac){if(!active)silence();else{videoGain.gain.cancelScheduledValues(ac.currentTime);videoGain.gain.setTargetAtTime(volume,ac.currentTime,.14)}}else{video.volume=volume;video.muted=!volume}
- if(!active){if(!video.paused)video.pause()}else if(video.paused&&!playPending){playPending=true;video.play().catch(()=>{}).finally(()=>{playPending=false;updateVideoControl()})}
+ const active=visibleRatio>0&&!document.hidden&&cur==='home'&&!pausedByUser&&!booting;
+ const volume=active&&!transitioning&&soundOn?visibleRatio*.85:0;
+ video.volume=volume;video.muted=!volume;
+ if(!active){if(!video.paused||playPending)video.pause()}else if(video.paused&&!playPending){
+  playPending=true;
+  video.play().catch(error=>{
+   // Browsers may block audible autoplay. Only the sound button retries it.
+   if(error.name==='NotAllowedError'&&soundOn&&!video.muted){soundOn=false;silence();updateSoundControl();queueMedia()}
+  }).finally(()=>{playPending=false;updateVideoControl()});
+ }
  $('#hd').classList.toggle('s',scrollY>60);updateVideoControl();
 }
 function queueMedia(){if(!mediaFrame)mediaFrame=requestAnimationFrame(updateMedia)}
 videoControl.onclick=()=>{pausedByUser=!pausedByUser;updateMedia()};
 video.addEventListener('play',updateVideoControl);video.addEventListener('pause',updateVideoControl);
+video.addEventListener('canplay',queueMedia);
 video.addEventListener('loadedmetadata',()=>{if(video.videoWidth&&video.videoHeight)document.documentElement.style.setProperty('--hero-aspect',`${video.videoWidth}/${video.videoHeight}`);queueMedia()});
 addEventListener('scroll',queueMedia,{passive:true});addEventListener('resize',queueMedia,{passive:true});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){silence();video.pause();if(neighVoice){try{neighVoice.source.stop()}catch{}}}else queueMedia()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){silence();video.pause()}else queueMedia()});
 addEventListener('pagehide',()=>{silence();video.pause()});addEventListener('pageshow',queueMedia);
 new IntersectionObserver(queueMedia,{threshold:[0,.01,.25,.5,.75,1]}).observe(heroMedia);
 motion.addEventListener('change',()=>{pausedByUser=motion.matches;hideCursor();setupScroll();queueMedia()});
